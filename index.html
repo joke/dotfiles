@@ -2,11 +2,14 @@
 set -eu
 
 export PATH="$HOME/.local/bin:$PATH"
+
+
+
+export MISE_INSTALL_PATH="$(mktemp -d)/mise"
+export MISE_CONFIG_DIR="$HOME/Projects/joke/dotfiles"
 command -v mise >/dev/null 2>&1 || curl -fsSL https://mise.run | sh
 
-MISE_INSTALL_PATH="$(mktemp -d")
-export MISE_CONFIG_DIR="$HOME/Projects/joke/dotfiles"
-mise bootstrap \
+"$MISE_INSTALL_PATH" bootstrap \
   --adopt joke/dotfiles \
   --update \
   --force-dotfiles \
