@@ -1,11 +1,10 @@
 #!/bin/sh
 set -eu
 
-export PATH="$HOME/.local/bin:$PATH"
-
-
-
-export MISE_INSTALL_PATH="$(mktemp -d)/mise"
+export PATHBK="$PATH"
+export MISE_INSTALL_DIR="$(mktemp -d)"
+export MISE_INSTALL_PATH="${MISE_INSTALL_DIR}/mise"
+export PATH="${MISE_INSTALL_DIR}:$PATH"
 export MISE_CONFIG_DIR="$HOME/Projects/joke/dotfiles"
 command -v mise >/dev/null 2>&1 || curl -fsSL https://mise.run | sh
 
