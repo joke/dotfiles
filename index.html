@@ -6,6 +6,10 @@ export MISE_INSTALL_DIR="$(mktemp -d)"
 export MISE_INSTALL_PATH="${MISE_INSTALL_DIR}/mise"
 export PATH="${MISE_INSTALL_DIR}:$PATH"
 export MISE_CONFIG_DIR="$HOME/Projects/joke/dotfiles"
+
+mkdir -p "$HOME/.config"
+ln -sf "$HOME/Projects/joke/dotfiles" "$HOME/.config/mise"
+
 command -v mise >/dev/null 2>&1 || curl -fsSL https://mise.run | sh
 
 "$MISE_INSTALL_PATH" bootstrap \
@@ -13,8 +17,6 @@ command -v mise >/dev/null 2>&1 || curl -fsSL https://mise.run | sh
   --update \
   --force-dotfiles \
   --yes
-mkdir -p "$HOME/.config"
-ln -sf "$HOME/Projects/joke/dotfiles" "$HOME/.config/mise"
 
 rm -rf "$MISE_INSTALL_PATH"
 
