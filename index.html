@@ -1,25 +1,19 @@
 #!/bin/sh
 set -eu
 
-export PATHBK="$PATH"
-export MISE_INSTALL_DIR="$(mktemp -d)"
-export MISE_INSTALL_PATH="${MISE_INSTALL_DIR}/mise"
-export PATH="${MISE_INSTALL_DIR}:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 export MISE_CONFIG_DIR="$HOME/Projects/joke/dotfiles"
 
-mkdir -p "$HOME/.config"
+mkdir -p "$HOME/.config" "$HOME/.local/bin"
 ln -sf "$HOME/Projects/joke/dotfiles" "$HOME/.config/mise"
-ln -sf ../../.local/share/mise/installs/github-jdx-mise/global/bin/mise "$HOME/.local/bin/mise"
 
 command -v mise >/dev/null 2>&1 || curl -fsSL https://mise.run | sh
 
-"$MISE_INSTALL_PATH" bootstrap \
+mise bootstrap \
   --adopt joke/dotfiles \
   --update \
   --force-dotfiles \
   --yes
-
-rm -rf "$MISE_INSTALL_PATH"
 
 # Piped installs (curl | sh) read the script from stdin, so reattach the
 # terminal before handing over to the new zsh.
