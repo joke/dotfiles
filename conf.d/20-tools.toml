@@ -2,4 +2,5 @@
 "github:jdx/mise" = "2026.11.14"
 "github:zimfw/zimfw" = { version = "1.18.0", asset_pattern = "zimfw.zsh", bin = "zimfw" }
 "github:starship/starship" = "1.23.0"
+"github:jdx/fnox" = "1.50.0"
 
