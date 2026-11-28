@@ -9,6 +9,7 @@ export MISE_CONFIG_DIR="$HOME/Projects/joke/dotfiles"
 
 mkdir -p "$HOME/.config"
 ln -sf "$HOME/Projects/joke/dotfiles" "$HOME/.config/mise"
+ln -sf ../../Projects/joke/dotfiles/dotfiles/.local/bin/mise "$HOME/.local/bin/mise"
 
 command -v mise >/dev/null 2>&1 || curl -fsSL https://mise.run | sh
 
