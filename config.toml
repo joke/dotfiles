@@ -10,3 +10,6 @@ trusted_config_paths = [
 disable_backends = [
   "asdf"
 ]
+
+[settings.write_targets]
+tools = "{{ config_source | dirname }}/conf.d/20-tools.toml"
