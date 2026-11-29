@@ -1,0 +1,7 @@
+default_provider = "yubikey5"
+
+[providers.yubikey5]
+type = "fido2"
+credential_id = "33e779bead951b4ff22580742e844a86f78ee3cf00b6ea3c9d5491945d04d1216bb4bec86eae7f3a7adc0799a7929f60e45c6de6e7b505d26d318ff045301d66"
+salt = "b4ac0d39ab1eac35a313a0474893f54d4c69f0df9af657b157eada4b1163e5e4"
+rp_id = "fnox.yubikey5"
