@@ -1,5 +1,9 @@
 [tools]
 "github:jdx/mise" = "2026.11.14"
-"github:zimfw/zimfw" = { version = "1.18.0", asset_pattern = "zimfw.zsh", bin = "zimfw" }
+"github:zimfw/zimfw" = { version = "1.21.1", asset_pattern = "zimfw.zsh", bin = "zimfw" }
 "github:starship/starship" = "1.23.0"
 "github:jdx/fnox" = "1.50.0"
+"github:FiloSottile/age" = "1.3.2"
+"github:Fission-AI/OpenSpec" = "2.4.1"
+"github:j178/prek" = "0.6.1"
+"github:cli/cli" = "2.107.0"

@@ -1,0 +1,4 @@
+[tools]
+"github:Fission-AI/OpenSpec" = "2.4.1"
+"github:j178/prek" = "0.6.1"
+"github:cli/cli" = "2.107.0"
