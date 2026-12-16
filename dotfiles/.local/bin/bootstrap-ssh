@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Bootstrap a remote host over SSH with the pinned dotfiles bootstrap script.
+#
+# Usage: bootstrap-ssh [--] [ssh options] [user@]host
+#
+# The bootstrap script is fetched from a fixed commit, so the served content
+# cannot change under us. Bump BOOTSTRAP_SHA deliberately after reviewing it.
+# Secret files (e.g. ~/.config/fnox/age.txt) are not handled here; they are
+# deployed by mise from the [dotfiles] config (mode = "fnox").
+set -euo pipefail
+
+# Commit on the `pages` branch that holds the bootstrap script (index.html).
+BOOTSTRAP_SHA="4b05b659ebdc3b9701f57dfa8c51218daf918039"
+BOOTSTRAP_URL="https://raw.githubusercontent.com/joke/dotfiles/${BOOTSTRAP_SHA}/index.html"
+
+usage() {
+  sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'
+  exit "${1:-0}"
+}
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -h|--help) usage 0 ;;
+    --) shift; break ;;
+    *) break ;;
+  esac
+done
+
+if [ $# -lt 1 ]; then
+  usage 2 >&2
+fi
+
+# Everything left is ssh options followed by the destination (the last argument).
+destination="${*: -1}"
+ssh_args=("${@:1:$#-1}")
+
+echo "bootstrap-ssh: running pinned bootstrap (${BOOTSTRAP_SHA:0:12}) on ${destination}..." >&2
+# -t gives the remote script a terminal, so its final `exec zsh -l </dev/tty` works.
+ssh -t "${ssh_args[@]}" "$destination" "curl -fsSL '${BOOTSTRAP_URL}' | sh"

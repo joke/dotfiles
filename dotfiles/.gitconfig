@@ -73,3 +73,8 @@
 	textconv = sops --decrypt
 [format]
 	signOff = true
+[prek]
+	managedHook = pre-commit
+[hook "prek-managed-pre-commit"]
+	event = pre-commit
+	command = "exec prek hook-impl --hook-type=pre-commit --from-global --"
