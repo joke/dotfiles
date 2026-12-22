@@ -1,2 +1,5 @@
 [env]
 EMAIL = "joke@xckk.de"
+
+[tools]
+elixir = "1.20.5-otp-27"
